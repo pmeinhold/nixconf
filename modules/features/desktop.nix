@@ -102,10 +102,6 @@ in
 
   flake.modules.homeManager.feature-desktop = { config, lib, pkgs, ... }: {
     imports = [
-      # flakeConfig.flake.modules.homeManager.feature-hyprland
-      # flakeConfig.flake.modules.homeManager.feature-waybar
-      # flakeConfig.flake.modules.homeManager.feature-hyprlock
-      # flakeConfig.flake.modules.homeManager.feature-launcher
       flakeConfig.flake.modules.homeManager.feature-gnome
       flakeConfig.flake.modules.homeManager.feature-browser
       flakeConfig.flake.modules.homeManager.feature-vimium
