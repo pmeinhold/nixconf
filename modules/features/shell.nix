@@ -15,8 +15,9 @@
       unzip
       tree
       bitwarden-cli
-      geteduroam-cli
       poppler-utils
+    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+      geteduroam-cli
     ];
 
     # SHELL
@@ -35,7 +36,7 @@
     programs.yazi = {
       enable = true;
       shellWrapperName = "y";
-      package = inputs.nixpkgs-unstable.legacyPackages.x86_64-linux.yazi;
+      package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.yazi;
       # Disable permanent deletion keys
       keymap.mgr.prepend_keymap = [
         { on = "D";         run = "noop";         desc = "Disabled permanent deletion"; }

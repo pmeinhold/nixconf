@@ -121,6 +121,19 @@
     ];
   };
 
+  flake.homeConfigurations."paulm@Air-von-Maxi" = inputs.home-manager.lib.homeManagerConfiguration {
+    pkgs = inputs.nixpkgs.legacyPackages.aarch64-darwin;
+    modules = [
+      config.flake.modules.homeManager.feature-base
+      config.flake.modules.homeManager.feature-shell
+
+      ({ ... }: {
+        home.homeDirectory = "/Users/paulm";
+        home.stateVersion = "26.11";
+      })
+    ];
+  };
+
   flake.homeConfigurations."pmeinhold@opt" = inputs.home-manager.lib.homeManagerConfiguration {
     pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
     modules = [

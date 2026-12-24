@@ -11,6 +11,7 @@ in
     imports = lib.optional hasCatppuccin inputs.catppuccin.nixosModules.catppuccin;
     catppuccin = lib.optionalAttrs hasCatppuccin {
       enable = true;
+      autoEnable = true;
       inherit flavor accent;
     };
   };
@@ -21,8 +22,12 @@ in
     imports = lib.optional hasCatppuccin inputs.catppuccin.homeModules.catppuccin;
     catppuccin = lib.optionalAttrs hasCatppuccin {
       enable = true;
+      autoEnable = true;
       inherit flavor accent;
+
+      # cursors?
       cursors.accent = "light";
+      cursors.enable = false;
 
       # exclusions
       hyprland.enable = false;

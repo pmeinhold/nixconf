@@ -1,7 +1,6 @@
 { config, inputs, ... }:
 let
   flakeConfig = config;
-  hasCatppuccin = inputs ? catppuccin;
 in
 {
   flake.modules.nixos.feature-desktop = { lib, pkgs, ... }: {
@@ -112,10 +111,6 @@ in
       flakeConfig.flake.modules.homeManager.feature-noctalia
     ];
 
-    # Use catppuccin cursors if available
-    catppuccin.cursors.enable = lib.optionalAttrs hasCatppuccin true;
-
-    # home.pointerCursor.gtk.enable = true;
     gtk.enable = true;
     qt.enable = true;
 
