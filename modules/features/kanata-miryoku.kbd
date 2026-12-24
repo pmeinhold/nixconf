@@ -1,0 +1,159 @@
+;; Miryoku for kanata on a MacBook keyboard, ported from the KMonad
+;; "miryoku_lite" config in nixconf (modules/features/kmonad.nix).
+;; Based on Miryoku by Manna Harbour (github.com/manna-harbour/miryoku).
+;;
+;; Assumes the macOS input source is EurKEY (US-based). Letters are QWERTZ
+;; (z on the top row, y bottom left), symbols follow the US/EurKEY layout.
+;;
+;; Physical keys used (natural rows, no shifting):
+;;   q w e r t   y u i o p
+;;   a s d f g   h j k l ;   '   <- ' sends ;
+;;   z x c v b   n m , . /
+;;   thumbs:  cmd  space  tab  |  cmd  opt  backspace
+;;            (esc/med spc/nav tab/mou | ent/sym bspc/num bspc/fun)
+;;
+;; Left Option is not remapped, so it still reaches EurKEY's special
+;; characters (ä ö ü ß € ...). Holding x or . also gives Right Option.
+;;
+;; Emergency exit: hold physical left Ctrl + Space + Esc.
+
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  q    w    e    r    t         y    u    i    o    p
+  a    s    d    f    g         h    j    k    l    ;    '
+  z    x    c    v    b         n    m    ,    .    /
+            lmet spc  tab       rmet ralt bspc
+)
+
+(defvar
+  tap-time  200
+  hold-time 200
+)
+
+(defalias
+  ;; Home row mods: Cmd Opt Ctrl Shift | Shift Ctrl Opt Cmd
+  a  (tap-hold-release $tap-time $hold-time a lmet)
+  s  (tap-hold-release $tap-time $hold-time s lalt)
+  d  (tap-hold-release $tap-time $hold-time d lctl)
+  f  (tap-hold-release $tap-time $hold-time f lsft)
+  j  (tap-hold-release $tap-time $hold-time j rsft)
+  k  (tap-hold-release $tap-time $hold-time k rctl)
+  l  (tap-hold-release $tap-time $hold-time l lalt)
+  qu (tap-hold-release $tap-time $hold-time ' rmet)
+
+  ;; Bottom row
+  y  (tap-hold-release $tap-time $hold-time y (layer-while-held button))
+  z  (tap-hold-release $tap-time $hold-time z (layer-while-held button))
+  sl (tap-hold-release $tap-time $hold-time / (layer-while-held button))
+  x  (tap-hold-release $tap-time $hold-time x ralt)
+  dt (tap-hold-release $tap-time $hold-time . ralt)
+
+  ;; Thumbs: tap / hold
+  med (tap-hold-release $tap-time $hold-time esc  (layer-while-held media))
+  nav (tap-hold-release $tap-time $hold-time spc  (layer-while-held nav))
+  mou (tap-hold-release $tap-time $hold-time tab  (layer-while-held mouse))
+  sym (tap-hold-release $tap-time $hold-time ent  (layer-while-held sym))
+  num (tap-hold-release $tap-time $hold-time bspc (layer-while-held num))
+  fun (tap-hold-release $tap-time $hold-time bspc (layer-while-held fun))
+
+  ;; Double-tap to lock a layer
+  Lb (tap-dance 200 (XX (layer-switch base)))
+  Le (tap-dance 200 (XX (layer-switch extra)))
+  Lt (tap-dance 200 (XX (layer-switch tap)))
+  Ln (tap-dance 200 (XX (layer-switch nav)))
+  Lm (tap-dance 200 (XX (layer-switch mouse)))
+  Ld (tap-dance 200 (XX (layer-switch media)))
+  L1 (tap-dance 200 (XX (layer-switch num)))
+  Ls (tap-dance 200 (XX (layer-switch sym)))
+  Lf (tap-dance 200 (XX (layer-switch fun)))
+
+  ;; Clipboard (macOS)
+  un M-z
+  cu M-x
+  co M-c
+  pa M-v
+  re S-M-z
+
+  ;; Mouse
+  ml (movemouse-accel-left  5 600 1 6)
+  md (movemouse-accel-down  5 600 1 6)
+  mu (movemouse-accel-up    5 600 1 6)
+  mr (movemouse-accel-right 5 600 1 6)
+)
+
+;; QWERTZ letters with home row mods
+(deflayer base
+  q    w    e    r    t         z    u    i    o    p
+  @a   @s   @d   @f   g         h    @j   @k   @l   @qu  ;
+  @y   @x   c    v    b         n    m    ,    @dt  @sl
+            @med @nav @mou      @sym @num @fun
+)
+
+;; Plain QWERTY with home row mods
+(deflayer extra
+  q    w    e    r    t         y    u    i    o    p
+  @a   @s   @d   @f   g         h    @j   @k   @l   @qu  ;
+  @z   @x   c    v    b         n    m    ,    @dt  @sl
+            @med @nav @mou      @sym @num @fun
+)
+
+;; QWERTZ without holds. To leave this layer, restart kanata.
+(deflayer tap
+  q    w    e    r    t         z    u    i    o    p
+  a    s    d    f    g         h    j    k    l    '    ;
+  y    x    c    v    b         n    m    ,    .    /
+            esc  spc  tab       ent  bspc del
+)
+
+(deflayer nav
+  XX   @Lt  @Le  @Lb  XX        @re  @pa  @co  @cu  @un
+  lmet lalt lctl lsft XX        left down up   rght caps ;
+  XX   ralt @L1  @Ln  XX        home pgdn pgup end  ins
+            XX   XX   XX        ent  bspc del
+)
+
+(deflayer mouse
+  XX   @Lt  @Le  @Lb  XX        @re  @pa  @co  @cu  @un
+  lmet lalt lctl lsft XX        @ml  @md  @mu  @mr  XX   ;
+  XX   ralt @Ls  @Lm  XX        XX   XX   XX   XX   XX
+            XX   XX   XX        mrgt mlft mmid
+)
+
+(deflayer media
+  XX   @Lt  @Le  @Lb  XX        XX   XX   XX   XX   XX
+  lmet lalt lctl lsft XX        prev vold volu next XX   ;
+  XX   ralt @Lf  @Ld  XX        XX   XX   XX   XX   XX
+            XX   XX   XX        XX   pp   mute
+)
+
+(deflayer num
+  [    7    8    9    ]         XX   @Lb  @Le  @Lt  XX
+  ;    4    5    6    =         XX   rsft rctl lalt rmet ;
+  `    1    2    3    \         XX   @L1  @Ln  ralt XX
+            .    0    -         XX   XX   XX
+)
+
+(deflayer sym
+  S-[  S-7  S-8  S-9  S-]       XX   @Lb  @Le  @Lt  XX
+  S-;  S-4  S-5  S-6  S-=       XX   rsft rctl lalt rmet ;
+  S-`  S-1  S-2  S-3  S-\       XX   @Ls  @Lm  ralt XX
+            S-9  S-0  S--       XX   XX   XX
+)
+
+;; S-M-3 (macOS screenshot) stands in for Print Screen.
+(deflayer fun
+  f12  f7   f8   f9   S-M-3     XX   @Lb  @Le  @Lt  XX
+  f11  f4   f5   f6   slck      XX   rsft rctl lalt rmet ;
+  f10  f1   f2   f3   pause     XX   @Lf  @Ld  ralt XX
+            menu spc  tab       XX   XX   XX
+)
+
+(deflayer button
+  @un  @cu  @co  @pa  @re       @re  @pa  @co  @cu  @un
+  lmet lalt lctl lsft XX        XX   rsft rctl lalt rmet ;
+  @un  @cu  @co  @pa  @re       @re  @pa  @co  @cu  @un
+            mmid mlft mrgt      mrgt mlft mmid
+)
