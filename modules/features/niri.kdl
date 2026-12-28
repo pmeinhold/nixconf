@@ -160,20 +160,30 @@ window-rule {
 // navigation uses Mod+U/I or Mod+Page_Up/Down. Everything else maps directly.
 //
 binds {
-    // ── App keychords (wlr-which-key, WM-agnostic) ──────────────────────
+    // App keychords
     Mod+Return { spawn "wlr-which-key"; }
 
-    // ── Hotkey reference ─────────────────────────────────────────────────
+    // Core Noctalia binds
+    Mod+Space   { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Alt+Tab     { spawn-sh "noctalia msg window-switcher"; }
+    // Audio & Brightness
+    XF86AudioRaiseVolume    { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume    { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute           { spawn-sh "noctalia msg volume-mute"; }
+    XF86MonBrightnessUp     { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown   { spawn-sh "noctalia msg brightness-down"; }
+
+    // Hotkey reference
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    // ── Window management ────────────────────────────────────────────────
+    // Window management
     Mod+Shift+Q repeat=false { close-window; }
     Mod+F       { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
     Mod+Ctrl+F  repeat=false { toggle-window-floating; }
     // Mod+V       { switch-focus-between-floating-and-tiling; }
 
-    // ──       navigation                 ────────────────────────────────
+    // navigation
     Mod+H   { focus-window-up-or-column-left; }
     Mod+L   { focus-window-down-or-column-right; }
     Mod+K   { focus-window-or-workspace-up; }
@@ -211,13 +221,13 @@ binds {
     Mod+Shift+8 { move-column-to-workspace 8; }
     Mod+Shift+9 { move-column-to-workspace 9; }
 
-    // ── Resize (matches hyprland Mod+Ctrl+H/J/K/L → resizeactive) ───────
+    // Resize
     Mod+Ctrl+H { set-column-width  "-10%"; }
     Mod+Ctrl+L { set-column-width  "+10%"; }
     Mod+Ctrl+K { set-window-height "-10%"; }
     Mod+Ctrl+J { set-window-height "+10%"; }
 
-    // ── Wheel / touchpad scroll ───────────────────────────────────────────
+    // Wheel / touchpad scroll
     Mod+WheelScrollUp         cooldown-ms=150 { focus-workspace-up; }
     Mod+WheelScrollDown       cooldown-ms=150 { focus-workspace-down; }
     Mod+Shift+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
@@ -229,7 +239,7 @@ binds {
     // Mod+Shift+WheelScrollUp   { focus-column-left; }
     // Mod+Shift+WheelScrollDown { focus-column-right; }
 
-    // ── Monitor navigation (arrows only; hjkl re-used above) ────────────
+    // Monitor navigation
     Mod+D       { focus-monitor-down; }
     Mod+U       { focus-monitor-up; }
     Mod+Shift+D { move-column-to-monitor-down; }
@@ -241,7 +251,7 @@ binds {
     // Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
     // Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
 
-    // ── Media & brightness ────────────────────────────────────────────────
+    // Media & brightness
     // XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.5"; }
     // XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
     // XF86AudioMicMute      allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
@@ -257,22 +267,7 @@ binds {
     // Mod+XF86AudioLowerVolume { spawn "brightnessctl" "set" "5%-"; }
     // XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
 
-    // Core Noctalia binds
-    // Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
-    // Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
-    // Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
-    Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
-    // Niri has a built-in window switcher you might want to try it to see which one you prefer.
-
-    // Audio & Brightness
-    XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
-    XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
-    XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
-    XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
-    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
-
     // DEAD ZONE
-
     // Mod+J     { focus-window-down; }
     // Mod+K     { focus-window-up; }
     // Mod+Left  { focus-column-left; }
