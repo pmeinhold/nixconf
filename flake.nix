@@ -31,6 +31,9 @@
 
     jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
     jovian.inputs.nixpkgs.follows = "nixpkgs-unstable";
+
+    # funny stuff
+    cubiprobs.url = "github:pmeinhold/cubiprobs";
   };
 
   outputs = inputs:

@@ -16,6 +16,10 @@
           hostname = "srvr";
           user = "paulm";
         };
+        "vps0" = {
+          hostname = "178.104.82.119";
+          user = "paulm";
+        };
         "login01" = {
           hostname = "login01.zib.de";
           user = "pmeinhold";

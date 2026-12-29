@@ -2,6 +2,7 @@
 let
   flakeConfig = config;
   domain = "pmeinhold.duckdns.org";
+  cubiprobs_domain = "cubiprobs.duckdns.org";
 in
 {
   flake.nixosConfigurations.vps0 = inputs.nixpkgs.lib.nixosSystem {
@@ -70,6 +71,23 @@ in
             # virtualHosts.${domain}.extraConfig = ''
             #   respond "Hello, world!"
             # '';
+            virtualHosts.${cubiprobs_domain}.extraConfig = ''
+              root * ${inputs.cubiprobs.packages.${pkgs.stdenv.hostPlatform.system}.default}
+              encode
+              file_server
+
+              # file names under /assets/ contain a content hash, so they can be cached forever
+              header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+              # index.html must always be fetched fresh (Nix store files all have mtime 1970,
+              # so Caddy's ETag wouldn't change between versions)
+              @notAssets not path /assets/*
+              header @notAssets {
+                Cache-Control "no-cache"
+                -ETag
+                -Last-Modified
+              }
+            '';
             virtualHosts.${domain}.extraConfig = ''
               root * /var/www/pmeinhold
               file_server
