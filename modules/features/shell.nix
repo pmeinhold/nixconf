@@ -5,6 +5,7 @@
     imports = [
       config.flake.modules.homeManager.feature-neovim
       config.flake.modules.homeManager.feature-tmux
+      config.flake.modules.homeManager.feature-rex
       config.flake.modules.homeManager.feature-ssh
       config.flake.modules.homeManager.feature-editorconfig
       config.flake.modules.homeManager.feature-opencode
